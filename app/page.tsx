@@ -1,4 +1,4 @@
-import { Container, Filters, Title, TopBar } from "@/shared/components/shared";
+import { Container, Filters, ProductCard, ProductGroupList, Title, TopBar } from "@/shared/components/shared";
 
 export default function Home() {
   return (
@@ -9,7 +9,7 @@ export default function Home() {
       </Container>
       <TopBar />
       <Container className="pb-14 mt-10">
-        <div className="flex gap-15">
+        <div className="flex gap-20">
           {/* Фильтрация */}
           <div className="w-62.5">
             <Filters />
@@ -18,7 +18,77 @@ export default function Home() {
           {/* Список товаров */}
           <div className="flex-1">
             <div className="flex flex-col gap-16">
-              Список товаров
+              <ProductGroupList title="Пиццы"
+                items={[
+                  {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  },
+                  {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  }, {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  }, {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  }, {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  },
+                ]} categoryId={1} />
+
+              <ProductGroupList title="Завтрак"
+                items={[
+                  {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  },
+                  {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  }, {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  }, {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  }, {
+                    id: 1,
+                    name: 'Тереяки',
+                    imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
+                    price: 399,
+                    items: [{ price: 550 }]
+                  },
+                ]} categoryId={2} />
             </div>
           </div>
         </div>
