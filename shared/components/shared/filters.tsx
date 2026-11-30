@@ -2,21 +2,50 @@ import { cn } from "cn"
 import { Title } from "./title"
 import { FilterCheckbox } from "./filter-checkbox"
 import { Input } from "../ui"
-import { RangeSlider } from "."
+import { CheckboxFiltersGroup, RangeSlider } from "."
 
 interface Props {
     className?: string
 }
 
+const items = [
+    {
+        text: 'Сырный соус',
+        value: '1'
+    },
+    {
+        text: 'Моцарелла',
+        value: '2'
+    },
+    {
+        text: 'Чеснок',
+        value: '3'
+    },
+    {
+        text: 'Соленые огурчики',
+        value: '4'
+    },
+    {
+        text: 'Красный лук',
+        value: '5'
+    },
+    {
+        text: 'Томаты',
+        value: '6'
+    },
+]
 export const Filters = ({ className }: Props) => {
     return (
         <div className={cn('', className)}>
             <Title text="Фильтрация" size="sm" className="mb-5 font-bold" />
+
+            {/* Верхние чекбоксы */}
             <div className="flex flex-col gap-4">
                 <FilterCheckbox text='Можно собирать' value='1' />
                 <FilterCheckbox text='Новинки' value='2' />
             </div>
 
+            {/* Фильтр цен */}
             <div className="mt-5 border-y border-y-neutral-100 py-6 pb-7">
                 <p className="flex gap-3 mb-5">Цена от и до</p>
                 <div className="flex gap-3 mb-5">
@@ -26,6 +55,14 @@ export const Filters = ({ className }: Props) => {
 
                 <RangeSlider min={0} max={1000} step={10} value={[0, 1000]} />
             </div>
+
+            <CheckboxFiltersGroup
+                title="Ингредиенты"
+                className="mt-5"
+                limit={6}
+                defaultItems={items}
+                items={[...items, ...items]}
+            />
         </div>
     )
 }
