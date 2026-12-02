@@ -28,25 +28,25 @@ export default function Home() {
                     items: [{ price: 550 }]
                   },
                   {
-                    id: 1,
+                    id: 2,
                     name: 'Тереяки',
                     imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
                     price: 399,
                     items: [{ price: 550 }]
                   }, {
-                    id: 1,
+                    id: 3,
                     name: 'Тереяки',
                     imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
                     price: 399,
                     items: [{ price: 550 }]
                   }, {
-                    id: 1,
+                    id: 4,
                     name: 'Тереяки',
                     imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
                     price: 399,
                     items: [{ price: 550 }]
                   }, {
-                    id: 1,
+                    id: 5,
                     name: 'Тереяки',
                     imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
                     price: 399,
@@ -54,7 +54,7 @@ export default function Home() {
                   },
                 ]} categoryId={1} />
 
-              <ProductGroupList title="Завтрак"
+              <ProductGroupList title="Комбо"
                 items={[
                   {
                     id: 1,
@@ -64,25 +64,25 @@ export default function Home() {
                     items: [{ price: 550 }]
                   },
                   {
-                    id: 1,
+                    id: 2,
                     name: 'Тереяки',
                     imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
                     price: 399,
                     items: [{ price: 550 }]
                   }, {
-                    id: 1,
+                    id: 3,
                     name: 'Тереяки',
                     imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
                     price: 399,
                     items: [{ price: 550 }]
                   }, {
-                    id: 1,
+                    id: 4,
                     name: 'Тереяки',
                     imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
                     price: 399,
                     items: [{ price: 550 }]
                   }, {
-                    id: 1,
+                    id: 5,
                     name: 'Тереяки',
                     imageUrl: 'https://media.dodostatic.net/image/r:520x520/019a10a0c9ab792190a97768688bc6e9.png',
                     price: 399,
