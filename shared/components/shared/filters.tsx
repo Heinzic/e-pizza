@@ -1,48 +1,28 @@
+'use client'
+
 import { cn } from "cn"
 import { Title } from "./title"
 import { FilterCheckbox } from "./filter-checkbox"
 import { Input } from "../ui"
 import { CheckboxFiltersGroup, RangeSlider } from "."
+import { useFilterIngredients } from "@/hooks/useFilterIngredients"
 
 interface Props {
     className?: string
 }
 
-const items = [
-    {
-        text: 'Сырный соус',
-        value: '1'
-    },
-    {
-        text: 'Моцарелла',
-        value: '2'
-    },
-    {
-        text: 'Чеснок',
-        value: '3'
-    },
-    {
-        text: 'Соленые огурчики',
-        value: '4'
-    },
-    {
-        text: 'Красный лук',
-        value: '5'
-    },
-    {
-        text: 'Томаты',
-        value: '6'
-    },
-]
 export const Filters = ({ className }: Props) => {
+    const { ingredients, loading, onAddId, selectedIds } = useFilterIngredients()
+    const items = ingredients.map((item) => ({ value: String(item.id), text: item.name }))
+
     return (
         <div className={cn('', className)}>
             <Title text="Фильтрация" size="sm" className="mb-5 font-bold" />
 
             {/* Верхние чекбоксы */}
             <div className="flex flex-col gap-4">
-                <FilterCheckbox text='Можно собирать' value='1' />
-                <FilterCheckbox text='Новинки' value='2' />
+                <FilterCheckbox name="qwe" text='Можно собирать' value='1' />
+                <FilterCheckbox name="qwert" text='Новинки' value='2' />
             </div>
 
             {/* Фильтр цен */}
@@ -60,8 +40,12 @@ export const Filters = ({ className }: Props) => {
                 title="Ингредиенты"
                 className="mt-5"
                 limit={6}
-                defaultItems={items}
-                items={[...items, ...items]}
+                defaultItems={items.slice(0, 6)}
+                items={items}
+                loading={loading}
+                onClickCheckbox={onAddId}
+                selectedIds={selectedIds}
+                name='ingredients'
             />
         </div>
     )
