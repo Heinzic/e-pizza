@@ -3,6 +3,7 @@
 import { ChangeEvent, useState } from 'react'
 import { Input, Skeleton } from '../ui'
 import { FilterChecboxProps, FilterCheckbox } from './filter-checkbox'
+import { cn } from 'cn'
 
 type Item = FilterChecboxProps
 
@@ -15,7 +16,7 @@ interface Props {
     searchInputPlaceholder?: string
     onClickCheckbox?: (id: string) => void
     defaultValue?: string[]
-    selectedIds?: Set<string>
+    selected?: Set<string>
     className?: string
     name?: string
 }
@@ -28,7 +29,7 @@ export const CheckboxFiltersGroup = ({
     name,
     defaultValue,
     limit = 5,
-    selectedIds,
+    selected,
     onClickCheckbox,
     searchInputPlaceholder = 'Поиск...',
     loading,
@@ -75,14 +76,19 @@ export const CheckboxFiltersGroup = ({
                 </div>
             )}
 
-            <div className="flex flex-col gap-4 max-h-96 pr-2 overflow-auto scrollbar">
+            <div
+                className={cn(
+                    'flex flex-col gap-4 max-h-96 pr-2 scrollbar',
+                    showAll && 'overflow-auto '
+                )}
+            >
                 {list.map((item, i) => (
                     <FilterCheckbox
                         key={i}
                         text={item.text}
                         value={item.value}
                         endAdornment={item.endAdornment}
-                        checked={selectedIds?.has(item.value)}
+                        checked={selected?.has(item.value)}
                         onCheckedChange={() => onClickCheckbox?.(item.value)}
                         name={name}
                     />
