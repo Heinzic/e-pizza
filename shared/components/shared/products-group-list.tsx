@@ -1,26 +1,35 @@
 'use client'
 
-import { cn } from "@/shared/lib/utils";
-import { Title } from "./title";
-import { ProductCard } from ".";
-import { RefObject, useEffect, useRef } from "react";
-import { useIntersection } from "react-use";
-import { useCategoryStore } from "@/shared/store/category";
+import { cn } from '@/shared/lib/utils'
+import { Title } from './title'
+import { ProductCard } from '.'
+import { RefObject, useEffect, useRef } from 'react'
+import { useIntersection } from 'react-use'
+import { useCategoryStore } from '@/shared/store/category'
 
 interface Props {
-    title: string;
-    items: any[];
-    categoryId: number;
-    className?: string;
-    listClassName?: string;
+    title: string
+    items: any[]
+    categoryId: number
+    className?: string
+    listClassName?: string
 }
 
-export const ProductGroupList = ({ className, categoryId, items, title, listClassName }: Props) => {
+export const ProductGroupList = ({
+    className,
+    categoryId,
+    items,
+    title,
+    listClassName,
+}: Props) => {
     const setActiveCategoryId = useCategoryStore((state) => state.setActiveId)
     const intersectionRef = useRef(null)
-    const intersection = useIntersection(intersectionRef as unknown as RefObject<HTMLElement>, {
-        threshold: 0.4
-    })
+    const intersection = useIntersection(
+        intersectionRef as unknown as RefObject<HTMLElement>,
+        {
+            threshold: 0.4,
+        }
+    )
 
     useEffect(() => {
         if (intersection?.isIntersecting) {

@@ -1,13 +1,13 @@
-import React from 'react';
-import { Checkbox } from '../ui/checkbox';
+import React from 'react'
+import { Checkbox } from '../ui/checkbox'
 
 export interface FilterChecboxProps {
-    text: string;
-    value: string;
-    endAdornment?: React.ReactNode;
-    onCheckedChange?: (checked: boolean) => void;
-    checked?: boolean;
-    name?: string;
+    text: string
+    value: string
+    endAdornment?: React.ReactNode
+    onCheckedChange?: (checked: boolean) => void
+    checked?: boolean
+    name?: string
 }
 
 export const FilterCheckbox = ({
@@ -29,10 +29,11 @@ export const FilterCheckbox = ({
             />
             <label
                 htmlFor={`checkbox-${name}-${value}`}
-                className="leading-none cursor-pointer flex-1 select-none">
+                className="leading-none cursor-pointer flex-1 select-none"
+            >
                 {text}
             </label>
             {endAdornment}
         </div>
-    );
-};
+    )
+}

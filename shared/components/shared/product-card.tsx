@@ -1,28 +1,39 @@
-import Link from "next/link"
-import { Title } from ".";
-import { Button } from "../ui";
-import { Plus } from "lucide-react";
+import Link from 'next/link'
+import { Title } from '.'
+import { Button } from '../ui'
+import { Plus } from 'lucide-react'
 
 interface Props {
-    id: number;
-    name: string;
-    price: number;
-    imageUrl: string;
-    className?: string;
+    id: number
+    name: string
+    price: number
+    imageUrl: string
+    className?: string
 }
 
-export const ProductCard = ({ className, id, imageUrl, name, price }: Props) => {
+export const ProductCard = ({
+    className,
+    id,
+    imageUrl,
+    name,
+    price,
+}: Props) => {
     return (
         <div className={className}>
-            <Link href='/product/1'>
+            <Link href="/product/1">
                 <div className="flex justify-center p-6 bg-secondary rounded-lg h-65">
-                    <img className="w-53.75 h-53.75" src={imageUrl} alt={name} />
+                    <img
+                        className="w-53.75 h-53.75"
+                        src={imageUrl}
+                        alt={name}
+                    />
                 </div>
 
                 <Title text={name} size="sm" className="mb-1 mt-3 font-bold" />
 
                 <p className="text-sm text-gray-400">
-                    Цыпленок, моцарелла, цыпленок, моцарелла, цыпленок, моцарелла, цыпленок, моцарелла
+                    Цыпленок, моцарелла, цыпленок, моцарелла, цыпленок,
+                    моцарелла, цыпленок, моцарелла
                 </p>
 
                 <div className="flex justify-between items-center mt-4">

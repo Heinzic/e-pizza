@@ -1,23 +1,23 @@
-import { PrismaClient } from "@prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { Pool } from "pg";
+import { PrismaClient } from '@prisma/client'
+import { PrismaPg } from '@prisma/adapter-pg'
+import { Pool } from 'pg'
 
 const prismaClientSingleton = () => {
     const pool = new Pool({
         connectionString: process.env.DATABASE_URL,
-    });
+    })
 
-    const adapter = new PrismaPg(pool);
+    const adapter = new PrismaPg(pool)
 
-    return new PrismaClient({ adapter });
-};
-
-declare global {
-    var prismaGlobal: undefined | ReturnType<typeof prismaClientSingleton>;
+    return new PrismaClient({ adapter })
 }
 
-export const prisma = globalThis.prismaGlobal ?? prismaClientSingleton();
+declare global {
+    var prismaGlobal: undefined | ReturnType<typeof prismaClientSingleton>
+}
+
+export const prisma = globalThis.prismaGlobal ?? prismaClientSingleton()
 
 if (process.env.NODE_ENV !== 'production') {
-    globalThis.prismaGlobal = prisma;
+    globalThis.prismaGlobal = prisma
 }

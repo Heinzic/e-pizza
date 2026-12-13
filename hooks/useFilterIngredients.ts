@@ -1,7 +1,7 @@
-import { Api } from '@/services/api-client';
-import { Ingredient } from '@prisma/client';
-import { useEffect, useState } from 'react';
-import { useSet } from 'react-use';
+import { Api } from '@/services/api-client'
+import { Ingredient } from '@prisma/client'
+import { useEffect, useState } from 'react'
+import { useSet } from 'react-use'
 
 interface ReturnProps {
     ingredients: Ingredient[]
@@ -22,8 +22,7 @@ export const useFilterIngredients = (): ReturnProps => {
                 setLoading(true)
                 const ingredients = await Api.ingredients.getAll()
                 setIngredients(ingredients)
-            }
-            catch (e) {
+            } catch (e) {
                 console.log(e)
             } finally {
                 setLoading(false)
